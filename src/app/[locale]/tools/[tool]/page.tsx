@@ -124,6 +124,13 @@ import { HandwritingInkContrastBoosterTool } from '@/components/tools/handwritin
 import { PdfSpineBookbinderTool } from '@/components/tools/pdf-spine-bookbinder/PdfSpineBookbinderTool';
 import { PdfSignatureAnchorHelperTool } from '@/components/tools/pdf-signature-anchor-helper/PdfSignatureAnchorHelperTool';
 import { PdfLosslessSlicerTool } from '@/components/tools/pdf-lossless-slicer/PdfLosslessSlicerTool';
+import { PreflightCheckTool } from '@/components/tools/preflight-check/PreflightCheckTool';
+import { BatesNumberingTool } from '@/components/tools/bates-numbering/BatesNumberingTool';
+import { AiAssistantTool } from '@/components/tools/ai-assistant/AiAssistantTool';
+import { HotFolderTool } from '@/components/tools/hot-folder/HotFolderTool';
+import { OcrEditorTool } from '@/components/tools/ocr-editor/OcrEditorTool';
+import { ScanToPdfTool } from '@/components/tools/scan-to-pdf/ScanToPdfTool';
+import { MeasurePdfTool } from '@/components/tools/measure-pdf/MeasurePdfTool';
 import { PdfScratchpadCanvasTool } from '@/components/tools/pdf-scratchpad-canvas/PdfScratchpadCanvasTool';
 import { PhotoTilingPrepressTool } from '@/components/tools/photo-tiling-prepress/PhotoTilingPrepressTool';
 import { generateToolMetadata } from '@/lib/seo/metadata';
@@ -515,6 +522,20 @@ export default async function ToolPageRoute({ params }: ToolPageParams) {
         return <PdfScratchpadCanvasTool />;
       case 'photo-tiling-prepress':
         return <PhotoTilingPrepressTool />;
+      case 'measure-pdf':
+        return <MeasurePdfTool />;
+      case 'scan-to-pdf':
+        return <ScanToPdfTool />;
+      case 'ocr-editor':
+        return <OcrEditorTool />;
+      case 'hot-folder':
+        return <HotFolderTool />;
+      case 'ai-assistant':
+        return <AiAssistantTool />;
+      case 'bates-numbering':
+        return <BatesNumberingTool />;
+      case 'preflight-check':
+        return <PreflightCheckTool />;
       // Add more tool cases here as they are implemented
       default:
         return (

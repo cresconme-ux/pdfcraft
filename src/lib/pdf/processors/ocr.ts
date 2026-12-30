@@ -31,6 +31,7 @@ export const OCR_LANGUAGES = [
   'deu',
   'por',
   'ara',
+  'urd',
   'hun',
   'ori',
 ] as const;
@@ -238,6 +239,7 @@ export const OCR_LANGUAGE_NAMES: Record<OCRLanguage, string> = {
   deu: 'German',
   por: 'Portuguese',
   ara: 'Arabic',
+  urd: 'Urdu',
   hun: 'Hungarian',
   ori: 'Odia (Oriya)',
 };
@@ -769,7 +771,9 @@ export class OCRProcessor extends BasePDFProcessor {
     const Tesseract = await import('tesseract.js');
     const langString = languages && languages.length > 0 ? languages.join('+') : 'eng';
 
+    const { getTesseractAssetOptions } = await import('../tesseract-assets');
     this.tesseractWorker = await Tesseract.createWorker(langString, 1, {
+      ...getTesseractAssetOptions(langString.split('+')),
       logger: (m: any) => {
         if (m && m.status) {
           const percent = typeof m.progress === 'number' ? Math.round(m.progress * 100) : 0;
@@ -905,41 +909,57 @@ export class OCRProcessor extends BasePDFProcessor {
     const fileBytes = await readFileAsUint8Array(originalFile);
     const pdfDoc = await pdfLib.PDFDocument.load(fileBytes);
 
-    // Register fontkit and load Unicode font for non-Latin characters (Chinese, Japanese, Korean, etc.)
-    let unicodeFont: any = null;
-    try {
-      const fontkit = await import('@pdf-lib/fontkit');
-      pdfDoc.registerFontkit(fontkit.default || fontkit);
+    // Unicode fonts are only embedded when the recognised text needs them, and
+    // always subsetted: embedding the full 16 MB CJK font into every result
+    // made a one-page English scan a 13 MB file.
+    const allText = ocrPagesData.map((p) => (p.words as OcrWord[]).map((w) => w.text || '').join(' ')).join(' ');
+    const needsArabic = /[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]/.test(allText);
+    const needsOtherUnicode = /[^\u0020-\u007E\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]/.test(allText);
 
-      let fontBuffer: ArrayBuffer | null = null;
+    const loadFontFile = async (name: string): Promise<ArrayBuffer | null> => {
       if (typeof window !== 'undefined') {
         try {
-          const res = await fetch('/fonts/NotoSansSC-Regular.ttf');
-          if (res.ok) {
-            fontBuffer = await res.arrayBuffer();
-          }
+          const { withBasePath } = await import('@/lib/utils/path');
+          const res = await fetch(withBasePath(`/fonts/${name}`));
+          return res.ok ? await res.arrayBuffer() : null;
         } catch {
-          // ignore
+          return null;
         }
-      } else if (typeof process !== 'undefined' && process.versions && process.versions.node) {
+      }
+      if (typeof process !== 'undefined' && process.versions && process.versions.node) {
         try {
           const fs = await import('fs');
           const path = await import('path');
-          const localPath = path.resolve(process.cwd(), 'public/fonts/NotoSansSC-Regular.ttf');
+          const localPath = path.resolve(process.cwd(), 'public/fonts', name);
           if (fs.existsSync(localPath)) {
             const fileBuf = fs.readFileSync(localPath);
-            fontBuffer = fileBuf.buffer.slice(fileBuf.byteOffset, fileBuf.byteOffset + fileBuf.byteLength);
+            return fileBuf.buffer.slice(fileBuf.byteOffset, fileBuf.byteOffset + fileBuf.byteLength) as ArrayBuffer;
           }
         } catch {
           // ignore
         }
       }
+      return null;
+    };
 
-      if (fontBuffer) {
-        unicodeFont = await pdfDoc.embedFont(fontBuffer, { subset: false });
+    let unicodeFont: any = null;
+    let arabicFont: any = null;
+    if (needsArabic || needsOtherUnicode) {
+      try {
+        const fontkit = await import('@pdf-lib/fontkit');
+        const { INVISIBLE_TEXT_FONT_FEATURES } = await import('../tesseract-assets');
+        pdfDoc.registerFontkit(fontkit.default || fontkit);
+        if (needsArabic) {
+          const buf = await loadFontFile('NotoNaskhArabic-Regular.ttf');
+          if (buf) arabicFont = await pdfDoc.embedFont(buf, { subset: true, features: INVISIBLE_TEXT_FONT_FEATURES });
+        }
+        if (needsOtherUnicode) {
+          const buf = await loadFontFile('NotoSansSC-Regular.ttf');
+          if (buf) unicodeFont = await pdfDoc.embedFont(buf, { subset: true });
+        }
+      } catch (fontErr) {
+        console.warn('[OCR] Unicode font embedding not available, falling back to standard font', fontErr);
       }
-    } catch (fontErr) {
-      console.warn('[OCR] Unicode font embedding not available, falling back to standard font', fontErr);
     }
 
     const standardFont = await pdfDoc.embedFont(pdfLib.StandardFonts.Helvetica);
@@ -953,7 +973,10 @@ export class OCRProcessor extends BasePDFProcessor {
       const drawInvisible = (text: string, x: number, y: number, fontSize: number) => {
         // Check if text contains non-ASCII characters
         const isNonAscii = /[^\u0020-\u007E]/.test(text);
-        const fontToUse = (isNonAscii && unicodeFont) ? unicodeFont : standardFont;
+        const isArabicScript = /[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]/.test(text);
+        const fontToUse = !isNonAscii
+          ? standardFont
+          : (isArabicScript && arabicFont) || unicodeFont || arabicFont || standardFont;
         const size = Math.max(4, Math.min(72, fontSize));
 
         try {

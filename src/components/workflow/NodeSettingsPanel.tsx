@@ -800,6 +800,7 @@ const getToolSettingsConfig = (): Record<string, ToolSettingsConfig> => ({
                     { value: 'spa', labelKey: 'Español' },
                     { value: 'por', labelKey: 'Português' },
                     { value: 'ara', labelKey: 'العربية' },
+                    { value: 'urd', labelKey: 'اردو' },
                     { value: 'hun', labelKey: 'Magyar' },
                     { value: 'ori', labelKey: 'Odia (ଓଡ଼ିଆ)' },
                 ],

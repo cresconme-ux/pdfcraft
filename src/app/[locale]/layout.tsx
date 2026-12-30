@@ -1,3 +1,4 @@
+import { NativeShell } from '@/components/common/NativeShell';
 import type { Viewport } from 'next';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, setRequestLocale } from 'next-intl/server';
@@ -53,6 +54,7 @@ export default async function LocaleLayout({
       <div lang={locale} dir={direction} className={`${fontVariablesFor(direction)} min-h-screen bg-background text-foreground antialiased font-sans`}>
         <SkipLink targetId="main-content">Skip to main content</SkipLink>
         {children}
+        <NativeShell />
       </div>
     </NextIntlClientProvider>
   );

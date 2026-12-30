@@ -69,7 +69,13 @@ import {
     ImageDown,
     Table,
     LayoutDashboard,
-    TabletSmartphone
+    TabletSmartphone,
+    Hash,
+    ClipboardCheck,
+    ScanSearch,
+    FolderSync,
+    Bot,
+    Camera
 } from 'lucide-react';
 
 export const ICON_MAP: Record<string, LucideIcon> = {
@@ -145,7 +151,13 @@ export const ICON_MAP: Record<string, LucideIcon> = {
     'image-down': ImageDown,
     'table': Table,
     'layout-dashboard': LayoutDashboard,
-    'tablet-smartphone': TabletSmartphone
+    'tablet-smartphone': TabletSmartphone,
+    'hash': Hash,
+    'clipboard-check': ClipboardCheck,
+    'scan-search': ScanSearch,
+    'folder-sync': FolderSync,
+    'bot': Bot,
+    'camera': Camera
 };
 
 export const getToolIcon = (iconName: string): LucideIcon => {

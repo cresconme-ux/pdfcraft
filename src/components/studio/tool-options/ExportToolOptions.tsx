@@ -603,6 +603,7 @@ export function ExportToolOptions({
                 <option value="spa">{isZh ? '西班牙语 (Español)' : 'Spanish'}</option>
                 <option value="por">{isZh ? '葡萄牙语 (Português)' : 'Portuguese'}</option>
                 <option value="ara">{isZh ? '阿拉伯语 (العربية)' : 'Arabic'}</option>
+                <option value="urd">{isZh ? '乌尔都语 (اردو)' : 'Urdu'}</option>
               </select>
             </div>
 

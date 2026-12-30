@@ -135,5 +135,10 @@ export { PdfSignatureAnchorHelperTool } from './pdf-signature-anchor-helper/PdfS
 export { PdfLosslessSlicerTool } from './pdf-lossless-slicer/PdfLosslessSlicerTool';
 export { PdfScratchpadCanvasTool } from './pdf-scratchpad-canvas/PdfScratchpadCanvasTool';
 export { PhotoTilingPrepressTool } from './photo-tiling-prepress/PhotoTilingPrepressTool';
-
-
+export { MeasurePdfTool } from './measure-pdf/MeasurePdfTool';
+export { ScanToPdfTool } from './scan-to-pdf/ScanToPdfTool';
+export { OcrEditorTool } from './ocr-editor/OcrEditorTool';
+export { HotFolderTool } from './hot-folder/HotFolderTool';
+export { AiAssistantTool } from './ai-assistant/AiAssistantTool';
+export { BatesNumberingTool } from './bates-numbering/BatesNumberingTool';
+export { PreflightCheckTool } from './preflight-check/PreflightCheckTool';

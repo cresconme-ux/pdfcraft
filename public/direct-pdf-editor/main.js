@@ -437,8 +437,6 @@ function setupHostBridge() {
     applyTheme(true);
   } else if (themeParam === 'light') {
     applyTheme(false);
-  } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-    applyTheme(true);
   }
 
   window.addEventListener('message', async (event) => {

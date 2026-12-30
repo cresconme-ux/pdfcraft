@@ -57,6 +57,42 @@ Metadata edits preserve fields that were not selected for an update. Disabling a
 
 The PDFs to ZIP tool keeps every selected document, including files with the same name from different folders. Duplicate names receive a numeric suffix before the extension (for example, `report.pdf` and `report (2).pdf`). Existing input names are reserved, so an original `report (2).pdf` is not overwritten by an automatically renamed file. PDF contents are not modified.
 
+## 🏗️ Professional additions
+
+Tools added on top of the standard set, aimed at office, legal and construction work:
+
+| Tool | What it does |
+|------|--------------|
+| **Measure & Take-off** | Calibrate a drawing scale, measure length / polylength / area / perimeter / count, total quantities by label, export to Excel or CSV |
+| **Bates Numbering** | Sequential numbering with prefix/suffix across many files, with a CSV index of ranges |
+| **OCR Editor** | Review recognised text against the page image, correct low-confidence words, draw recognition areas, export searchable PDF / Word / text / CSV |
+| **Hot Folder** | Watch a folder and automatically OCR, compress, convert or merge whatever arrives (desktop app, Chrome, Edge) |
+| **Preflight & Accessibility Check** | Report on fonts, image resolution, page sizes, scripts, PDF/A hints, tags, language and title |
+| **AI Assistant** | Summarise and question a PDF with page citations: offline mode, your own Claude API key, or a local Ollama model |
+| **Scan to PDF** | Camera scanning with automatic edge detection, perspective correction, clean-up filters and optional OCR |
+
+OCR works offline for English, Urdu and Arabic (language data ships with the app). Other OCR languages are downloaded on first use.
+
+The app uses a light theme by default; dark mode is available from the toggle in the header.
+
+## 📦 Building the installers
+
+### Windows desktop app
+
+Double-click **`build-windows.bat`**. It installs any missing build tools (Node.js, Rust, Microsoft C++ Build Tools) and writes the installer to `dist-installers\`.
+
+### Android app
+
+Double-click **`build-android.bat`**. It downloads a private copy of Java 21 and the Android SDK into `.build-tools\`, builds the app and writes `dist-installers\PDFCraft-android.apk`. Copy the APK to the phone and open it to install.
+
+On Linux/macOS with the Android SDK installed: `npm run android:apk`.
+
+The Android app is the same web app inside a WebView (Capacitor). Saved files go to `Documents/PDFCraft`. Folder watching (Hot Folder) is not available on Android; its manual batch mode is.
+
+### From GitHub Actions
+
+The **Build installers (Windows + Android)** workflow builds both and attaches them to the run as artifacts.
+
 ## 🔄 Workflow Editor (Beta)
 
 > ⚠️ **Early Development Notice**: This feature is currently in early development stage. You may encounter bugs or incomplete functionality. We appreciate your feedback and patience!

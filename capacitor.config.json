@@ -1,0 +1,11 @@
+{
+  "appId": "com.pdfcraft.app",
+  "appName": "PDFCraft",
+  "webDir": "out",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": true
+  }
+}
