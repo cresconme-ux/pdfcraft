@@ -17,7 +17,7 @@
     "predev": "node scripts/sync-tesseract-assets.mjs && node scripts/decompress-wasm.mjs public && node scripts/ensure-pdfjs-viewer-js.js public",
     "postinstall": "node scripts/sync-pdfjs-workers.js && node scripts/sync-tesseract-assets.mjs && node scripts/decompress-wasm.mjs public && node scripts/ensure-pdfjs-viewer-js.js public",
     "postbuild": "node scripts/decompress-wasm.mjs && node scripts/chunk-assets.mjs && node scripts/ensure-pdfjs-viewer-js.js out",
-    "android:sync": "npm run build && cap sync android",
+    "android:sync": "npm run build && node scripts/prune-out-for-android.mjs && cap sync android",
     "android:apk": "npm run android:sync && cd android && ./gradlew assembleDebug"
   },
   "dependencies": {

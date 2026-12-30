@@ -46,7 +46,9 @@ jobs:
           NEXT_PUBLIC_DISABLE_UPDATE_CHECK: "true"
 
       - name: Sync into Android project
-        run: npx cap sync android
+        run: |
+          node scripts/prune-out-for-android.mjs
+          npx cap sync android
 
       - name: Build APK
         working-directory: android

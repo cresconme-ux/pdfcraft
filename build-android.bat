@@ -88,6 +88,8 @@ if errorlevel 1 goto fail_build
 
 echo.
 echo === [6/7] Copying the app into the Android project ===
+call node scripts\prune-out-for-android.mjs
+if errorlevel 1 goto fail_sync
 call npx cap sync android
 if errorlevel 1 goto fail_sync
 
