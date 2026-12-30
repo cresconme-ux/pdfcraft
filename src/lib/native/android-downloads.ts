@@ -3,11 +3,11 @@
  *
  * Android WebViews ignore `<a download href="blob:…">`, which is how every tool
  * hands its result to the user. When the app runs inside the Android shell we
- * intercept those clicks, write the file to Documents/PDFCraft and offer to
+ * intercept those clicks, write the file to Documents/CivMEP PDF and offer to
  * share/open it. In browsers and on desktop this module does nothing.
  */
 
-export const ANDROID_SAVE_FOLDER = 'PDFCraft';
+export const ANDROID_SAVE_FOLDER = 'CivMEP PDF';
 const CHUNK_BYTES = 3 * 256 * 1024; // multiple of 3 so base64 chunks concatenate cleanly
 
 interface CapacitorGlobal {
@@ -58,7 +58,7 @@ export interface SavedFile {
   location: string;
 }
 
-/** Write a blob to Documents/PDFCraft (falling back to the app cache). */
+/** Write a blob to Documents/CivMEP PDF (falling back to the app cache). */
 export async function saveBlobOnAndroid(blob: Blob, suggestedName: string): Promise<SavedFile> {
   const { Filesystem, Directory } = await import('@capacitor/filesystem');
   const bytes = new Uint8Array(await blob.arrayBuffer());

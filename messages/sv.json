@@ -1,7 +1,7 @@
 {
   "metadata": {
     "home": {
-      "title": "PDFCraft – Professionella PDF-verktyg",
+      "title": "CivMEP PDF – Professionella PDF-verktyg",
       "description": "Kostnadsfritt, privat och webbläsarbaserat. Slå samman, konvertera och redigera PDF-filer online utan att ladda upp dem till någon server."
     },
     "tools": {
@@ -10,11 +10,11 @@
     },
     "about": {
       "title": "Om",
-      "description": "Läs mer om PDFCraft – din kostnadsfria, privata och kraftfulla PDF-verktygslåda. All bearbetning sker direkt i webbläsaren."
+      "description": "Läs mer om CivMEP PDF – din kostnadsfria, privata och kraftfulla PDF-verktygslåda. All bearbetning sker direkt i webbläsaren."
     },
     "faq": {
       "title": "Vanliga frågor",
-      "description": "Hitta svar på vanliga frågor om PDFCraft och lär dig använda våra PDF-verktyg på bästa sätt."
+      "description": "Hitta svar på vanliga frågor om CivMEP PDF och lär dig använda våra PDF-verktyg på bästa sätt."
     },
     "privacy": {
       "title": "Integritetspolicy",
@@ -35,7 +35,7 @@
     }
   },
   "common": {
-    "brand": "PDFCraft",
+    "brand": "CivMEP PDF",
     "tagline": "Professionella PDF-verktyg – kostnadsfritt och privat",
     "navigation": {
       "home": "Hem",
@@ -129,7 +129,7 @@
       "finish": "Slutför",
       "skip": "Hoppa över",
       "stepOf": "av",
-      "welcomeTitle": "Välkommen till PDFCraft!",
+      "welcomeTitle": "Välkommen till CivMEP PDF!",
       "welcomeMessage": "Vill du gå en snabb rundtur och lära dig använda våra PDF-verktyg? Det tar bara en minut.",
       "helpButton": "Hjälprundtur"
     },
@@ -680,7 +680,7 @@
       "copyText": "Kopiera igenkänd text",
       "copied": "Kopierat till urklipp!",
       "openInEditor": "Redigera i PDF-redigeraren",
-      "openInEditorDesc": "Redigera text och layout direkt i PDFCraft-redigeraren utan att ladda ner",
+      "openInEditorDesc": "Redigera text och layout direkt i CivMEP PDF-redigeraren utan att ladda ner",
       "statsPages": "Sidor",
       "statsWords": "Ord",
       "statsChars": "Tecken",
@@ -940,7 +940,7 @@
       "errorTitle": "Det gick inte att söka efter uppdateringar",
       "retry": "Försök igen",
       "latest": "Du har den senaste versionen!",
-      "latestDesc": "PDFCraft kör för närvarande den senaste versionen ({version}).",
+      "latestDesc": "CivMEP PDF kör för närvarande den senaste versionen ({version}).",
       "available": "Ny version tillgänglig",
       "currentVersion": "Nuvarande version",
       "released": "Utgiven",
@@ -1616,12 +1616,12 @@
     "sections": {
       "general": {
         "whatIs": {
-          "question": "Vad är PDFCraft?",
-          "answer": "PDFCraft är en kostnadsfri, integritetsfokuserad PDF-verktygslåda som körs helt i webbläsaren. Den erbjuder över 80 professionella verktyg för att redigera, konvertera, slå samman, dela och skydda PDF-filer utan att ladda upp dem till någon server."
+          "question": "Vad är CivMEP PDF?",
+          "answer": "CivMEP PDF är en kostnadsfri, integritetsfokuserad PDF-verktygslåda som körs helt i webbläsaren. Den erbjuder över 80 professionella verktyg för att redigera, konvertera, slå samman, dela och skydda PDF-filer utan att ladda upp dem till någon server."
         },
         "isFree": {
-          "question": "Är PDFCraft verkligen gratis?",
-          "answer": "Ja, PDFCraft är helt gratis att använda. Det finns inga dolda avgifter, inga betalningsnivåer och inget krav på registrering. Alla funktioner är tillgängliga för alla."
+          "question": "Är CivMEP PDF verkligen gratis?",
+          "answer": "Ja, CivMEP PDF är helt gratis att använda. Det finns inga dolda avgifter, inga betalningsnivåer och inget krav på registrering. Alla funktioner är tillgängliga för alla."
         },
         "account": {
           "question": "Behöver jag skapa ett konto?",
@@ -1634,8 +1634,8 @@
           "answer": "Nej, dina filer laddas aldrig upp till någon server. All PDF-bearbetning sker lokalt i din webbläsare med hjälp av JavaScript och WebAssembly. Dina filer lämnar aldrig din enhet."
         },
         "safe": {
-          "question": "Är det säkert att använda PDFCraft med känsliga dokument?",
-          "answer": "Ja, PDFCraft är byggt med integritet i fokus. Eftersom all bearbetning sker lokalt i din webbläsare stannar dina känsliga dokument på din enhet och skickas aldrig över internet."
+          "question": "Är det säkert att använda CivMEP PDF med känsliga dokument?",
+          "answer": "Ja, CivMEP PDF är byggt med integritet i fokus. Eftersom all bearbetning sker lokalt i din webbläsare stannar dina känsliga dokument på din enhet och skickas aldrig över internet."
         },
         "storage": {
           "question": "Vad händer med mina filer efter bearbetningen?",
@@ -1645,7 +1645,7 @@
       "features": {
         "operations": {
           "question": "Vilka PDF-åtgärder kan jag utföra?",
-          "answer": "PDFCraft erbjuder över 67 verktyg, bland annat: slå samman, dela, komprimera, konvertera (till/från bilder, text, JSON), redigera, kommentera, signera, lägga till vattenstämplar, kryptera/dekryptera, OCR och mycket mer."
+          "answer": "CivMEP PDF erbjuder över 67 verktyg, bland annat: slå samman, dela, komprimera, konvertera (till/från bilder, text, JSON), redigera, kommentera, signera, lägga till vattenstämplar, kryptera/dekryptera, OCR och mycket mer."
         },
         "merge": {
           "question": "Kan jag slå samman flera PDF-filer?",
@@ -1653,17 +1653,17 @@
         },
         "images": {
           "question": "Kan jag konvertera bilder till PDF?",
-          "answer": "Ja, PDFCraft har stöd för att konvertera flera bildformat (JPG, PNG, WebP, BMP, TIFF, SVG, HEIC) till PDF. Du kan konvertera enstaka eller flera bilder samtidigt."
+          "answer": "Ja, CivMEP PDF har stöd för att konvertera flera bildformat (JPG, PNG, WebP, BMP, TIFF, SVG, HEIC) till PDF. Du kan konvertera enstaka eller flera bilder samtidigt."
         },
         "edit": {
           "question": "Kan jag redigera text i en PDF?",
-          "answer": "PDFCraft har antecknings- och redigeringsverktyg som överstrykning, texttillägg, former, bilder och signaturer. För mer omfattande redigering erbjuder PDF-redigeraren kraftfulla antecknings- och redigeringsfunktioner."
+          "answer": "CivMEP PDF har antecknings- och redigeringsverktyg som överstrykning, texttillägg, former, bilder och signaturer. För mer omfattande redigering erbjuder PDF-redigeraren kraftfulla antecknings- och redigeringsfunktioner."
         }
       },
       "technical": {
         "browsers": {
           "question": "Vilka webbläsare stöds?",
-          "answer": "PDFCraft fungerar i alla moderna webbläsare, inklusive Chrome, Firefox, Safari och Edge. Vi rekommenderar att du använder den senaste versionen av din webbläsare för bästa upplevelse."
+          "answer": "CivMEP PDF fungerar i alla moderna webbläsare, inklusive Chrome, Firefox, Safari och Edge. Vi rekommenderar att du använder den senaste versionen av din webbläsare för bästa upplevelse."
         },
         "sizeLimit": {
           "question": "Finns det någon gräns för filstorlek?",
@@ -1674,14 +1674,14 @@
           "answer": "Eftersom all bearbetning sker i din webbläsare beror hastigheten på din enhets prestanda. Stora filer kräver mer arbetsminne och processorkraft. För bästa resultat kan du stänga andra webbläsarflikar och program."
         },
         "offline": {
-          "question": "Fungerar PDFCraft offline?",
-          "answer": "För närvarande kräver PDFCraft en internetanslutning för att läsa in programmet. När det väl har lästs in sker själva PDF-bearbetningen lokalt utan behov av anslutning."
+          "question": "Fungerar CivMEP PDF offline?",
+          "answer": "För närvarande kräver CivMEP PDF en internetanslutning för att läsa in programmet. När det väl har lästs in sker själva PDF-bearbetningen lokalt utan behov av anslutning."
         }
       },
       "languages": {
         "supported": {
           "question": "Vilka språk stöds?",
-          "answer": "PDFCraft finns på flera språk, inklusive engelska, japanska, koreanska, spanska, franska, tyska, kinesiska, portugisiska, arabiska (med höger-till-vänster-stöd) och svenska."
+          "answer": "CivMEP PDF finns på flera språk, inklusive engelska, japanska, koreanska, spanska, franska, tyska, kinesiska, portugisiska, arabiska (med höger-till-vänster-stöd) och svenska."
         },
         "change": {
           "question": "Hur byter jag språk?",
@@ -1712,7 +1712,7 @@
       },
       "fast": {
         "title": "Snabbt och effektivt",
-        "description": "Med modern webbteknik levererar PDFCraft blixtsnabb PDF-bearbetning utan uppladdningar eller väntetider."
+        "description": "Med modern webbteknik levererar CivMEP PDF blixtsnabb PDF-bearbetning utan uppladdningar eller väntetider."
       },
       "accessible": {
         "title": "Tillgängligt överallt",
@@ -1720,7 +1720,7 @@
       },
       "free": {
         "title": "Gratis för alltid",
-        "description": "PDFCraft är helt gratis att använda utan dolda kostnader, utan krav på registrering och utan användningsbegränsningar."
+        "description": "CivMEP PDF är helt gratis att använda utan dolda kostnader, utan krav på registrering och utan användningsbegränsningar."
       },
       "openSource": {
         "title": "Öppen källkod",
@@ -1900,7 +1900,7 @@
   "workflow": {
     "title": "PDF-arbetsflödesbyggare",
     "subtitle": "Skapa egna bearbetningskedjor för PDF genom att koppla ihop verktyg",
-    "metaTitle": "PDF-arbetsflödesbyggare – PDFCraft",
+    "metaTitle": "PDF-arbetsflödesbyggare – CivMEP PDF",
     "metaDescription": "Skapa egna bearbetningskedjor för PDF genom att koppla ihop verktyg visuellt. Bygg, spara och återanvänd dina arbetsflöden.",
     "toolbox": "Verktygslåda",
     "dragToAdd": "Dra eller dubbelklicka på ett verktyg för att lägga till det i arbetsflödet",

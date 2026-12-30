@@ -1,6 +1,6 @@
 @echo off
 rem ============================================================================
-rem  PDFCraft - build the Windows desktop installer
+rem  CivMEP PDF - build the Windows desktop installer
 rem  Double-click this file (or run it from a Command Prompt). It installs any
 rem  missing build tools into .build-tools\ next to this file, builds the app
 rem  and puts the installer in dist-installers\.

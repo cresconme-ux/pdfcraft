@@ -1,4 +1,4 @@
-package com.pdfcraft.app;
+package com.civmep.pdf;
 
 import com.getcapacitor.BridgeActivity;
 

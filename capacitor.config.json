@@ -1,6 +1,6 @@
 {
-  "appId": "com.pdfcraft.app",
-  "appName": "PDFCraft",
+  "appId": "com.civmep.pdf",
+  "appName": "CivMEP PDF",
   "webDir": "out",
   "server": {
     "androidScheme": "https"

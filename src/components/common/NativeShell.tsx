@@ -10,7 +10,7 @@ import {
 
 /**
  * Mounted once in the locale layout. Inside the Android app it saves every
- * downloaded result to Documents/PDFCraft and shows a toast with a Share
+ * downloaded result to Documents/CivMEP PDF and shows a toast with a Share
  * button. Renders nothing anywhere else.
  */
 export function NativeShell() {

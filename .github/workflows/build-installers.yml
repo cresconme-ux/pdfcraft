@@ -57,12 +57,12 @@ jobs:
       - name: Collect APK
         run: |
           mkdir -p dist-installers
-          cp android/app/build/outputs/apk/debug/app-debug.apk dist-installers/PDFCraft-android.apk
+          cp android/app/build/outputs/apk/debug/app-debug.apk dist-installers/CivMEP-PDF-android.apk
 
       - uses: actions/upload-artifact@v4
         with:
-          name: PDFCraft-android-apk
-          path: dist-installers/PDFCraft-android.apk
+          name: CivMEP-PDF-android-apk
+          path: dist-installers/CivMEP-PDF-android.apk
           if-no-files-found: error
 
   windows:
@@ -100,8 +100,38 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: PDFCraft-windows-installer
+          name: CivMEP-PDF-windows-installer
           path: |
             src-tauri/target/release/bundle/nsis/*.exe
             src-tauri/target/release/bundle/msi/*.msi
           if-no-files-found: error
+
+  release:
+    name: Attach installers to a draft release
+    needs: [android, windows]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+
+      - name: Collect files
+        run: |
+          mkdir -p files
+          cp artifacts/CivMEP-PDF-android-apk/*.apk files/CivMEP-PDF-android.apk
+          cp "$(find artifacts/CivMEP-PDF-windows-installer -name '*.exe' | head -n 1)" files/CivMEP-PDF-Setup.exe
+          ls -la files
+
+      # A draft release is visible only to people who can push to this repository.
+      - name: Create draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release create "build-${{ github.run_number }}" --draft \
+            --target "${{ github.sha }}" \
+            --title "CivMEP PDF build ${{ github.run_number }}" \
+            --notes "Windows installer and Android APK built from ${{ github.sha }}." \
+            files/CivMEP-PDF-android.apk files/CivMEP-PDF-Setup.exe

@@ -1,9 +1,9 @@
 @echo off
 rem ============================================================================
-rem  PDFCraft - build the Android app (APK)
+rem  CivMEP PDF - build the Android app (APK)
 rem  Double-click this file (or run it from a Command Prompt). It installs any
 rem  missing build tools into .build-tools\ next to this file, builds the app
-rem  and puts an installable APK in dist-installers\PDFCraft-android.apk.
+rem  and puts an installable APK in dist-installers\CivMEP-PDF-android.apk.
 rem  First run downloads about 1.5 GB of tools and takes 15-30 minutes.
 rem  Copy the APK to the phone and open it to install (allow "install unknown
 rem  apps" when Android asks).
@@ -104,11 +104,11 @@ if errorlevel 1 (
 popd
 
 if not exist "%ROOT%dist-installers" mkdir "%ROOT%dist-installers"
-copy /y "%ROOT%android\app\build\outputs\apk\debug\app-debug.apk" "%ROOT%dist-installers\PDFCraft-android.apk" >nul
+copy /y "%ROOT%android\app\build\outputs\apk\debug\app-debug.apk" "%ROOT%dist-installers\CivMEP-PDF-android.apk" >nul
 if errorlevel 1 goto fail_gradle
 echo.
 echo ============================================================================
-echo  DONE. APK: %ROOT%dist-installers\PDFCraft-android.apk
+echo  DONE. APK: %ROOT%dist-installers\CivMEP-PDF-android.apk
 echo  Copy it to the phone and open it to install.
 echo ============================================================================
 start "" "%ROOT%dist-installers"

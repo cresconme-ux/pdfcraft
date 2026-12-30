@@ -56,6 +56,10 @@ interface HistoryItem {
   action: string;
 }
 
+/** True on phone-width screens, where side panels float over the document. */
+const isPhoneLayout = (): boolean =>
+  typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(max-width: 767px)').matches;
+
 export interface StudioDocument {
   id: string;
   name: string;
@@ -171,6 +175,11 @@ export const PDFStudio: React.FC<PDFStudioProps> = ({
   // Restore sidebar collapse state
   useEffect(() => {
     try {
+      // On a phone the toolbox would cover the document, so it always starts closed there.
+      if (isPhoneLayout()) {
+        setIsSidebarCollapsed(true);
+        return;
+      }
       const saved = localStorage.getItem('pdfcraft_studio_sidebar_collapsed');
       if (saved !== null) {
         setIsSidebarCollapsed(saved === 'true');
@@ -182,7 +191,7 @@ export const PDFStudio: React.FC<PDFStudioProps> = ({
     setIsSidebarCollapsed((prev) => {
       const next = !prev;
       try {
-        localStorage.setItem('pdfcraft_studio_sidebar_collapsed', String(next));
+        if (!isPhoneLayout()) localStorage.setItem('pdfcraft_studio_sidebar_collapsed', String(next));
       } catch {}
       return next;
     });
@@ -459,6 +468,8 @@ export const PDFStudio: React.FC<PDFStudioProps> = ({
     } else {
       setActiveToolId(toolId);
     }
+    // Phone: close the toolbox after a choice so the document and the tool's options are visible.
+    if (toolId && isPhoneLayout()) setIsSidebarCollapsed(true);
   }, [activeDoc, keepViewerEdits]);
 
   const closeDirectEditor = useCallback(() => setEditSession(null), []);
@@ -887,7 +898,7 @@ export const PDFStudio: React.FC<PDFStudioProps> = ({
     >
       {editSession && <StudioDirectEditor file={editSession.blob} name={editSession.name} locale={validLocale} onSave={saveDirectEditor} onClose={closeDirectEditor} />}
       {/* Studio Header (Compact Toolbar - 52px) */}
-      <header className="h-[52px] flex-shrink-0 border-b border-[hsl(var(--color-border))] bg-[hsl(var(--color-card)/0.9)] backdrop-blur-md px-4 flex items-center justify-between z-30 relative">
+      <header className="h-[52px] flex-shrink-0 border-b border-[hsl(var(--color-border))] bg-[hsl(var(--color-card)/0.9)] backdrop-blur-md px-2 sm:px-4 gap-2 flex items-center justify-between z-30 relative">
         {/* Left: Brand & File Info */}
         <div className="flex items-center gap-3 min-w-0">
           <Link
@@ -895,11 +906,10 @@ export const PDFStudio: React.FC<PDFStudioProps> = ({
             className="flex items-center gap-2 hover:opacity-80 transition-opacity shrink-0"
             title={isZh ? '返回首页' : 'Home'}
           >
-            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-[hsl(var(--color-primary))] to-[hsl(var(--color-accent))] shadow-sm">
-              <Sparkles className="h-4 w-4 text-white" />
-            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={withBasePath('/images/civmep-mark.png')} alt="CivMEP" className="h-7 w-7 object-contain" />
             <span className="font-bold text-sm tracking-tight hidden sm:inline text-[hsl(var(--color-foreground))]">
-              PDFCraft <span className="text-[hsl(var(--color-primary))] font-medium">Studio</span>
+              CivMEP PDF <span className="text-[hsl(var(--color-primary))] font-medium">Studio</span>
             </span>
           </Link>
 
@@ -919,7 +929,7 @@ export const PDFStudio: React.FC<PDFStudioProps> = ({
                   title={isZh ? '查看操作历史记录' : 'View Action History'}
                 >
                   <History className="w-2.5 h-2.5" />
-                  <span>+{historyStack.length} {isZh ? '操作' : 'action(s)'}</span>
+                  <span>+{historyStack.length}<span className="hidden sm:inline"> {isZh ? '操作' : 'action(s)'}</span></span>
                 </button>
               </div>
             </>
@@ -988,7 +998,8 @@ export const PDFStudio: React.FC<PDFStudioProps> = ({
                   className="h-8 px-3 text-xs gap-1.5 rounded-r-none border-r border-white/20"
                 >
                   <Download className="w-3.5 h-3.5" />
-                  <span>{isZh ? '保存导出' : 'Save & Export'}</span>
+                  <span className="sm:hidden">{isZh ? '保存' : 'Save'}</span>
+                  <span className="hidden sm:inline">{isZh ? '保存导出' : 'Save & Export'}</span>
                 </Button>
                 <button
                   type="button"
@@ -1225,6 +1236,15 @@ export const PDFStudio: React.FC<PDFStudioProps> = ({
       <div className="flex-1 flex overflow-hidden relative">
         {file && pdfUrl ? (
           <>
+            {/* Phone: tap outside the open toolbox to close it */}
+            {!isSidebarCollapsed && (
+              <button
+                type="button"
+                aria-label="Close toolbox"
+                onClick={toggleSidebarCollapse}
+                className="md:hidden absolute inset-0 z-30 bg-black/30"
+              />
+            )}
             {/* Left Rail Toolbar */}
             <StudioLeftRail
               activeToolId={activeToolId}
