@@ -44,7 +44,11 @@ const nextConfig = {
     NEXT_PUBLIC_APP_VERSION: resolveAppVersion(),
     NEXT_PUBLIC_BUILD_DATE: new Date().toISOString(),
     NEXT_PUBLIC_DISABLE_UPDATE_CHECK:
-      process.env.DISABLE_UPDATE_CHECK || process.env.NEXT_PUBLIC_DISABLE_UPDATE_CHECK || 'false',
+      // Off by default in this build: the check contacts the upstream project's
+      // GitHub releases (through third-party mirrors) and would offer upstream
+      // installers that do not contain this build's tools. Set
+      // DISABLE_UPDATE_CHECK=false to turn it back on.
+      process.env.DISABLE_UPDATE_CHECK || process.env.NEXT_PUBLIC_DISABLE_UPDATE_CHECK || 'true',
   },
 
   // Webpack configuration for WASM modules

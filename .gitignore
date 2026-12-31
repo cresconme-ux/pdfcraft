@@ -93,3 +93,10 @@ graphify-out/
 
 docs/
 .scratch/
+
+# Local build tools and outputs (build-windows.bat / build-android.bat)
+.build-tools
+dist-installers
+
+# Offline OCR assets copied from node_modules (scripts/sync-tesseract-assets.mjs)
+public/tesseract

@@ -319,9 +319,9 @@ describe('Tool Configuration Property Tests', () => {
       );
     });
 
-    it('getAllTools returns all 132 tools', () => {
+    it('getAllTools returns all 139 tools', () => {
       const allTools = getAllTools();
-      expect(allTools.length).toBe(132);
+      expect(allTools.length).toBe(139);
     });
 
     it('all tools have required properties', () => {

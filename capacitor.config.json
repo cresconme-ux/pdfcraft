@@ -1,0 +1,11 @@
+{
+  "appId": "com.civmep.pdf",
+  "appName": "CivMEP PDF",
+  "webDir": "out",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": true
+  }
+}

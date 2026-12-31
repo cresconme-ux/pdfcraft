@@ -254,7 +254,9 @@ export const StudioLeftRail: React.FC<StudioLeftRailProps> = ({
   return (
     <aside
       className={`relative flex flex-col flex-shrink-0 border-r border-[hsl(var(--color-border))] bg-[hsl(var(--color-card)/0.92)] backdrop-blur-md transition-all duration-300 z-20 ${
-        isCollapsed ? 'w-16' : 'w-80 sm:w-[336px]'
+        isCollapsed
+          ? 'w-12 md:w-16'
+          : 'w-80 sm:w-[336px] max-md:absolute max-md:inset-y-0 max-md:left-0 max-md:z-40 max-md:w-[86vw] max-md:max-w-[336px] max-md:shadow-2xl'
       }`}
     >
       {/* Top Header / Collapsible trigger */}

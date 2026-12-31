@@ -2522,7 +2522,7 @@ export const toolContentPl: Record<string, ToolContent> = {
     faq: [
       { question: "Czy pieczęć woskowa to tylko obraz, czy prawdziwy podpis?", answer: "Obydwa. System renderuje niesamowicie realistyczny woskowy nadruk 3D z efektem głębi (warstwa wizualna) i koduje autentyczny, zabezpieczony przed manipulacją podpis kryptograficzny PKCS#7 wewnątrz pliku PDF (warstwa danych)." },
       { question: "Co to jest „szyfrowanie oparte na certyfikatach”?", answer: "Jest to technika szyfrowania bez hasła. Szyfrujesz plik przy użyciu klucza publicznego odbiorcy. Czytnik automatycznie wyszukuje lokalny prywatny certyfikat, aby sprawnie odszyfrować plik, zapewniając wysoki poziom bezpieczeństwa." },
-      { question: "Czy mogę dostosować projekt znaczka?", answer: "Tak. Oferujemy wiele projektów, takich jak znak wodny PDFCraft lub herb królewski, a także możesz dostosować promień topnienia wosku i głębokość tłoczenia w panelu." },
+      { question: "Czy mogę dostosować projekt znaczka?", answer: "Tak. Oferujemy wiele projektów, takich jak znak wodny CivMEP PDF lub herb królewski, a także możesz dostosować promień topnienia wosku i głębokość tłoczenia w panelu." },
     ],
   },
   'passport-id-composer': {
@@ -2922,6 +2922,181 @@ export const toolContentPl: Record<string, ToolContent> = {
       { question: "Czy wydrukowane wymiary będą zgodne z oficjalnymi specyfikacjami 1” lub 2”?", answer: "Tak. Silnik siatki mierzy przy użyciu standardowych punktów PDF (72 pkt = 1 cal), renderując zdjęcia 1-calowe dokładnie w formacie 25x35 mm i zdjęcia 2-calowe w formacie 35x49 mm. Upewnij się, że drukujesz z ustawieniem „Rzeczywisty rozmiar / 100% skali” w ustawieniach drukarki." },
       { question: "Czy mogę połączyć zdjęcia 1\" i 2\" na jednym arkuszu?", answer: "Tak. Zapewniamy wybrane gotowe ustawienia układu hybrydowego (np. „4 kopie 1” + 4 kopie 2”), które pozwalają zmaksymalizować przestrzeń na papierze fotograficznym." },
       { question: "Czy szablon uwzględnia spady graniczne?", answer: "Tak. Układy przygotowawcze rezerwują standardowy margines bezpieczny do druku 4 mm na brzegach papieru, zapobiegając przycinaniu zdjęć przez mechanizm drukarki." },
+    ],
+  },
+  'measure-pdf': {
+    title: 'Measure & Take-off',
+    metaDescription: 'Measure lengths, areas, perimeters and counts on PDF drawings at scale, then export a quantity take-off to Excel or CSV.',
+    keywords: ['pdf measure tool', 'quantity takeoff pdf', 'measure area on pdf drawing', 'pdf scale calibration', 'construction takeoff'],
+    description: `
+      <p>Measure & Take-off turns a PDF drawing into quantities. Set the drawing scale from a preset (1:50, 1:100, 1/4" = 1'-0") or calibrate it from any known dimension, then measure lengths, running lengths, areas with perimeter, and counts directly on the sheet.</p>
+      <p>Every measurement goes into a markups list with a label, so walls, slabs, pipes and fixtures total up by item. Add a depth to an area to get volume. Export the list to Excel or CSV, or save the measurements back onto the PDF.</p>
+      <p>Everything runs on your device. Drawings are never uploaded.</p>
+    `,
+    howToUse: [
+      { step: 1, title: 'Open the drawing and set the scale', description: 'Choose a preset scale or pick two points on a known dimension and type its real length.' },
+      { step: 2, title: 'Measure', description: 'Use Length, Polylength, Area, Rectangle or Count. Give each measurement a label such as "Block wall 200 mm".' },
+      { step: 3, title: 'Export the take-off', description: 'Check the totals in the markups list, then export to Excel or CSV, or save a marked-up PDF.' },
+    ],
+    useCases: [
+      { title: 'Quantity take-off', description: 'Take off floor areas, wall lengths and fixture counts from tender drawings.', icon: 'ruler' },
+      { title: 'Checking contractor bills', description: 'Verify claimed quantities against the drawing before certifying a bill.', icon: 'check-circle' },
+      { title: 'Variation measurement', description: 'Measure the changed area on a revised drawing and export it for the claim.', icon: 'git-compare' },
+    ],
+    faq: [
+      { question: 'How accurate is it?', answer: 'It is as accurate as the drawing and the scale you set. Vector drawings are exact; calibrate scanned drawings from the longest known dimension on the sheet.' },
+      { question: 'Can each page have its own scale?', answer: 'Yes. The scale applies to the whole document by default and can be overridden per page.' },
+      { question: 'Are my measurements saved?', answer: 'They are kept on this device for the same file, and you can save them onto the PDF or export them at any time.' },
+    ],
+  },
+  'scan-to-pdf': {
+    title: 'Scan to PDF',
+    metaDescription: 'Scan paper documents with a phone or webcam: automatic edge detection, perspective correction, clean-up filters and searchable PDF output.',
+    keywords: ['scan to pdf', 'document scanner', 'camera scanner pdf', 'perspective correction scan', 'photo to searchable pdf'],
+    description: `
+      <p>Scan to PDF turns a camera into a document scanner. Take a photo of each page or import existing photos; the page edges are found automatically and the image is straightened to a flat, top-down view.</p>
+      <p>Adjust the corners if needed, choose a filter such as black and white or colour clean-up, reorder the pages and export a PDF. Tick the OCR option to make the result searchable.</p>
+      <p>Photos stay on your device. Edge detection works best with the page on a darker, plain background.</p>
+    `,
+    howToUse: [
+      { step: 1, title: 'Capture the pages', description: 'Use the camera, take photos one at a time, or import images.' },
+      { step: 2, title: 'Adjust and clean up', description: 'Check the corners, rotate if needed, and pick a filter.' },
+      { step: 3, title: 'Export', description: 'Choose page size and quality, optionally make it searchable, and save the PDF.' },
+    ],
+    useCases: [
+      { title: 'Site documents', description: 'Scan delivery notes, test reports and signed sheets on site.', icon: 'camera' },
+      { title: 'Receipts and bills', description: 'Capture receipts as clean, small PDFs.', icon: 'receipt' },
+      { title: 'Handwritten notes', description: 'Digitise notebooks and measurement sheets.', icon: 'pen-tool' },
+    ],
+    faq: [
+      { question: 'Why does the camera not start?', answer: 'Camera permission was not granted. Allow it in the browser or app settings, or use the take-photo option.' },
+      { question: 'Can I fix a wrong crop?', answer: 'Yes. Drag the four corner handles before applying the correction.' },
+      { question: 'How large are the files?', answer: 'It depends on quality and filter. Black and white pages at medium quality are typically well under 300 KB each.' },
+    ],
+  },
+  'ocr-editor': {
+    title: 'OCR Editor',
+    metaDescription: 'Recognise text in scans, review low-confidence words against the page image, correct them, and export a searchable PDF, Word or text.',
+    keywords: ['ocr editor', 'correct ocr text', 'verify ocr results', 'scanned pdf to word', 'ocr recognition areas'],
+    description: `
+      <p>OCR Editor lets you check and correct recognised text before you save it. The page image is shown beside the recognised text, with uncertain words highlighted so you can jump from one to the next.</p>
+      <p>Draw recognition areas to restrict OCR to part of a page, re-recognise a region, delete noise, and mark pages as verified. Export a searchable PDF with your corrections, a Word document, plain text, or a CSV for table areas.</p>
+      <p>Recognition runs on your device with the Tesseract engine. Accuracy depends on scan quality; clean 300 dpi scans give the best results.</p>
+    `,
+    howToUse: [
+      { step: 1, title: 'Open a scan and choose the language', description: 'Load a scanned PDF or image and select the document language.' },
+      { step: 2, title: 'Recognise and review', description: 'Run recognition, then step through the highlighted low-confidence words and correct them.' },
+      { step: 3, title: 'Export', description: 'Save a searchable PDF, Word document, text file or table CSV.' },
+    ],
+    useCases: [
+      { title: 'Contracts and letters', description: 'Turn a scanned contract into accurate, searchable text.', icon: 'file-text' },
+      { title: 'Old drawings and schedules', description: 'Capture tables and notes from scanned schedules.', icon: 'table' },
+      { title: 'Archiving', description: 'Make scanned records searchable with verified text.', icon: 'archive' },
+    ],
+    faq: [
+      { question: 'How is this different from OCR PDF?', answer: 'OCR PDF recognises and saves in one step. OCR Editor lets you review and correct the result first.' },
+      { question: 'Which languages are supported?', answer: 'The same languages as the OCR PDF tool, including English, Urdu and Arabic, which work offline.' },
+      { question: 'Will the layout be kept in Word?', answer: 'Text is exported in reading order as paragraphs. Complex layouts are not reproduced exactly.' },
+    ],
+  },
+  'hot-folder': {
+    title: 'Hot Folder',
+    metaDescription: 'Watch a folder and automatically OCR, compress, convert or merge every file that arrives, saving results to an output folder.',
+    keywords: ['hot folder pdf', 'watched folder ocr', 'automatic pdf conversion', 'scan folder automation', 'batch ocr folder'],
+    description: `
+      <p>Hot Folder processes files automatically. Choose an input folder, an output folder and an action; every new file that appears is processed and the result is written to the output folder.</p>
+      <p>Actions include OCR to searchable PDF, compress, images to PDF, convert to PDF/A, watermark, remove blank pages and merge. It waits until a file has finished copying before starting, and keeps an activity log.</p>
+      <p>Folder watching needs a Chromium-based browser or the Windows desktop app, and runs while this page is open. On other platforms you can process a batch of files manually.</p>
+    `,
+    howToUse: [
+      { step: 1, title: 'Choose the folders', description: 'Pick the folder to watch and the folder for results.' },
+      { step: 2, title: 'Choose the action', description: 'Select what should happen to each new file and set its options.' },
+      { step: 3, title: 'Start watching', description: 'Leave the page open. New files are processed and logged as they arrive.' },
+    ],
+    useCases: [
+      { title: 'Network scanner inbox', description: 'Make every scan from the office scanner searchable as it arrives.', icon: 'scan' },
+      { title: 'Site photo folders', description: 'Convert incoming site photos to PDF automatically.', icon: 'image' },
+      { title: 'Outgoing documents', description: 'Compress or watermark everything dropped in an outbox folder.', icon: 'send' },
+    ],
+    faq: [
+      { question: 'Does it run in the background?', answer: 'It runs while the app or page is open. Close it and watching stops.' },
+      { question: 'What happens to the original files?', answer: 'They are left in place or moved to a "processed" subfolder, as you choose.' },
+      { question: 'Why is folder watching unavailable?', answer: 'The browser does not support folder access. Use the desktop app, Chrome or Edge.' },
+    ],
+  },
+  'ai-assistant': {
+    title: 'AI Assistant',
+    metaDescription: 'Summarise a PDF, ask questions with page citations, and find sensitive data. Works offline, with your Claude API key, or a local model.',
+    keywords: ['chat with pdf', 'summarize pdf', 'ask questions pdf', 'pdf ai assistant', 'offline pdf summary'],
+    description: `
+      <p>AI Assistant answers questions about a document and cites the pages it used. It can summarise, list key points and action items, pull out dates, amounts and parties, and suggest text to redact.</p>
+      <p>Three engines are available. Offline mode needs no key and sends nothing anywhere: it produces an extractive summary and finds the passages that match your question. Claude mode uses your own Anthropic API key. Local mode uses a model running on your computer through Ollama.</p>
+      <p>With the Claude engine the relevant document text is sent to Anthropic to produce the answer. Answers from any AI model can be wrong; check them against the cited pages.</p>
+    `,
+    howToUse: [
+      { step: 1, title: 'Open the PDF', description: 'Choose the document. Its text is read on your device.' },
+      { step: 2, title: 'Choose an engine', description: 'Use Offline, enter your Claude API key, or point to a local Ollama model.' },
+      { step: 3, title: 'Ask', description: 'Request a summary or ask a question, then open the cited pages to check the answer.' },
+    ],
+    useCases: [
+      { title: 'Contract review', description: 'Find payment terms, notice periods and obligations with page references.', icon: 'file-text' },
+      { title: 'Long reports', description: 'Get the key points of a long report before reading it in full.', icon: 'book-open' },
+      { title: 'Before sharing', description: 'List personal data that should be redacted before a document goes out.', icon: 'shield' },
+    ],
+    faq: [
+      { question: 'Is my document uploaded?', answer: 'Not in Offline or Local mode. In Claude mode the relevant text is sent to Anthropic using your key.' },
+      { question: 'Where is my API key stored?', answer: 'In memory for the session only, unless you tick the option to remember it on this device.' },
+      { question: 'Can it read scanned documents?', answer: 'Only if they contain text. Run OCR PDF or OCR Editor first.' },
+    ],
+  },
+  'bates-numbering': {
+    title: 'Bates Numbering',
+    metaDescription: 'Stamp sequential Bates numbers with prefix and suffix across one or many PDFs and get an index log of the ranges.',
+    keywords: ['bates numbering', 'bates stamp pdf', 'legal document numbering', 'sequential page numbering', 'bates index'],
+    description: `
+      <p>Bates Numbering stamps a unique sequential identifier on every page of a set of documents, as used for legal discovery, tender submissions and audit files.</p>
+      <p>Add several PDFs, put them in order, and number them as one continuous sequence or restart for each file. Set the prefix, suffix, number of digits, start number, position, font size and colour. An index log lists the first and last number of every file.</p>
+      <p>Processing happens on your device; files are not uploaded.</p>
+    `,
+    howToUse: [
+      { step: 1, title: 'Add and order the files', description: 'Add the PDFs and arrange them in the order they should be numbered.' },
+      { step: 2, title: 'Set the number format', description: 'Choose prefix, digits, start number and where the number appears on the page.' },
+      { step: 3, title: 'Apply and download', description: 'Download the numbered PDFs with the CSV index of Bates ranges.' },
+    ],
+    useCases: [
+      { title: 'Legal discovery', description: 'Give every page of a production set a unique reference.', icon: 'scale' },
+      { title: 'Tender and bid submissions', description: 'Number a full submission so every page can be cited.', icon: 'file-text' },
+      { title: 'Audit and claim files', description: 'Reference supporting documents by page number in a claim or audit response.', icon: 'clipboard' },
+    ],
+    faq: [
+      { question: 'Can numbering continue across files?', answer: 'Yes. By default the files are numbered as one continuous sequence in the order shown.' },
+      { question: 'Can output files be named by their range?', answer: 'Yes. Turn on the rename option to get names such as ABC000001-ABC000024.pdf.' },
+      { question: 'Does it work on rotated or cropped pages?', answer: 'Yes. The number is placed at the visible corner of each page.' },
+    ],
+  },
+  'preflight-check': {
+    title: 'Preflight & Accessibility Check',
+    metaDescription: 'Check a PDF for print, archive and accessibility problems: fonts, image resolution, page sizes, tags, language and title.',
+    keywords: ['pdf preflight', 'pdf accessibility checker', 'check embedded fonts pdf', 'pdf image resolution check', 'pdf/a check'],
+    description: `
+      <p>Preflight & Accessibility Check inspects a PDF and reports what would cause trouble when it is printed, archived or read with assistive technology.</p>
+      <p>It lists fonts and whether they are embedded, image resolution, page sizes, colour spaces, transparency, scripts and attachments, PDF/A identification, tagging, document language, title and bookmarks. Each finding is marked pass, warning or error for the profile you choose, with a note on how to fix it.</p>
+      <p>Where a check cannot be determined reliably it is reported as not determined rather than passed. This is an inspection tool and does not replace a certified PDF/A or PDF/UA validator.</p>
+    `,
+    howToUse: [
+      { step: 1, title: 'Open the PDF', description: 'Choose the file to inspect.' },
+      { step: 2, title: 'Pick a profile', description: 'Select Screen, Print, Archive or Accessibility to decide which findings are errors.' },
+      { step: 3, title: 'Review and fix', description: 'Read the report, apply the quick fixes offered, and export the report if needed.' },
+    ],
+    useCases: [
+      { title: 'Before sending to print', description: 'Find missing fonts and low-resolution images before the printer does.', icon: 'printer' },
+      { title: 'Before archiving', description: 'Check for things PDF/A does not allow, such as scripts and non-embedded fonts.', icon: 'archive' },
+      { title: 'Accessibility review', description: 'Check tagging, language, title and bookmarks before publishing.', icon: 'accessibility' },
+    ],
+    faq: [
+      { question: 'Does a pass mean the file is PDF/A compliant?', answer: 'No. It means none of the checked problems were found. Use a certified validator for formal compliance.' },
+      { question: 'Can it fix the problems?', answer: 'It can set the title, language and display-title setting. Other findings point to the tool that fixes them.' },
+      { question: 'Is the file uploaded?', answer: 'No. The inspection runs on your device.' },
     ],
   },
 };
