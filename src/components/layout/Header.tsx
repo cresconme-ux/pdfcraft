@@ -177,15 +177,15 @@ export const Header: React.FC<HeaderProps> = ({ locale, showSearch = true }) => 
       <div className="container mx-auto px-4">
         <div className="flex h-20 items-center justify-between">
           {/* Logo and Brand */}
-          <div className="flex flex-1 items-center gap-2">
+          <div className="flex flex-none md:flex-1 items-center gap-2">
             <Link
               href={`/${locale}`}
-              className="group flex items-center gap-2.5 text-xl font-bold text-[hsl(var(--color-foreground))] hover:opacity-90 transition-opacity"
+              className="group flex items-center gap-1.5 sm:gap-2.5 text-xl font-bold text-[hsl(var(--color-foreground))] hover:opacity-90 transition-opacity"
               aria-label={`${t('brand')} - ${t('navigation.home')}`}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={withBasePath('/images/civmep-mark.png')} alt="" className="h-9 w-9 object-contain transition-transform group-hover:scale-105" />
-              <span className="text-xl tracking-tight" data-testid="brand-name">
+              <img src={withBasePath('/images/civmep-mark.png')} alt="" className="h-7 w-7 sm:h-9 sm:w-9 object-contain transition-transform group-hover:scale-105" />
+              <span className="text-base sm:text-xl tracking-tight whitespace-nowrap" data-testid="brand-name">
                 {t('brand')}
               </span>
             </Link>
@@ -222,7 +222,7 @@ export const Header: React.FC<HeaderProps> = ({ locale, showSearch = true }) => 
           </nav>
 
           {/* Right side actions */}
-          <div className="flex flex-1 items-center justify-end gap-3">
+          <div className="flex flex-1 min-w-0 items-center justify-end gap-0.5 sm:gap-3">
             {/* Search */}
             {showSearch && (
               <div className="relative" ref={searchContainerRef}>
