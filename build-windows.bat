@@ -76,6 +76,8 @@ if errorlevel 1 goto fail_build
 
 echo.
 echo === [6/6] Building the Windows installer ===
+call node scripts\prune-out-for-android.mjs
+if errorlevel 1 goto fail_build
 call npx tauri build --ci --config src-tauri/tauri.ci.conf.json
 if errorlevel 1 goto fail_tauri
 
